@@ -17,6 +17,7 @@ export const Scarves: CollectionConfig = {
         try {
           const { revalidatePath } = await import('next/cache')
           revalidatePath('/scarves')
+          revalidatePath('/stats/scarves')
           if (doc?.category) {
             revalidatePath(`/scarves/${doc.category}`)
             if (doc?.country) {
@@ -35,6 +36,7 @@ export const Scarves: CollectionConfig = {
         try {
           const { revalidatePath } = await import('next/cache')
           revalidatePath('/scarves')
+          revalidatePath('/stats/scarves')
           if (doc?.category) {
             revalidatePath(`/scarves/${doc.category}`)
             if (doc?.country) {

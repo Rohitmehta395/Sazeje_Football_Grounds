@@ -146,21 +146,25 @@ export function HomeHero({
 
   const stats = [
     {
+      href: "/stats/stadiums",
       value: groundsCount,
       label: t.home.statsGrounds,
       icon: <FootballPitchIcon className="w-5 h-5 text-azg" />,
     },
     {
+      href: "/stats/countries",
       value: countriesCount,
       label: t.home.statsCountries,
       icon: <Flag className="w-5 h-5 text-azg" />,
     },
     {
+      href: "/stats/scarves",
       value: scarvesCount,
       label: t.home.statsScarves,
       icon: <ScarfIcon className="w-5 h-5 text-accent" />,
     },
     {
+      href: "/stats/goals",
       value: activeGoalsCount,
       label: t.home.statsNextTarget,
       icon: <Trophy className="w-5 h-5 text-accent" />,
@@ -307,24 +311,25 @@ export function HomeHero({
       <div className="relative z-20 max-w-[1200px] mx-auto px-6 w-full pb-6">
         <div className="bg-surface/85 dark:bg-surface/90 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl p-4 sm:p-5 text-text grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-border/60">
           {stats.map((stat, idx) => (
-            <div
-              key={idx}
-              className={`flex items-center gap-3.5 pt-3 sm:pt-0 ${
+            <Link
+              key={stat.href}
+              href={stat.href}
+              className={`group flex items-center gap-3.5 pt-3 sm:pt-0 ${
                 idx === 0 ? "pt-0" : ""
-              } sm:px-4 first:pl-0 last:pr-0`}
+              } sm:px-4 first:pl-0 last:pr-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors`}
             >
-              <div className="w-11 h-11 rounded-xl bg-surface-2 border border-border/70 flex items-center justify-center shrink-0 shadow-inner">
+              <div className="w-11 h-11 rounded-xl bg-surface-2 border border-border/70 flex items-center justify-center shrink-0 shadow-inner group-hover:border-accent/50 transition-colors">
                 {stat.icon}
               </div>
-              <div>
-                <div className="font-bebas text-3xl sm:text-4xl text-text leading-none">
+              <div className="min-w-0">
+                <div className="font-bebas text-3xl sm:text-4xl text-text leading-none group-hover:text-accent transition-colors">
                   {stat.value}
                 </div>
-                <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted mt-0.5">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted mt-0.5 truncate group-hover:text-text transition-colors">
                   {stat.label}
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

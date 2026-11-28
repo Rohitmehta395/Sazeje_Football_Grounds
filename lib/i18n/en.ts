@@ -405,4 +405,56 @@ export const en: Translations = {
     originalDutchNotice:
       "Content text is displayed in the author's original Dutch.",
   },
+
+  // Statistics & Leaderboards
+  stats: {
+    eyebrow: "STATISTICS & LEADERBOARDS",
+    backToDashboard: "Back to Dashboard",
+    allCountries: "All Countries",
+    filterByCountry: "Filter by country",
+    clearFilter: "Clear filter",
+    showingResults: "{shown} of {total} entries",
+    rank: "Rank",
+    countryCol: "Country",
+    stadiumCol: "Stadium",
+    clubCol: "Club",
+    visitsCol: "Visits",
+    scarvesCol: "Scarves",
+    goalCol: "Goal",
+    statusCol: "Status",
+    progressCol: "Progress",
+    tabs: {
+      countries: "Countries Visited",
+      stadiums: "Stadiums Visited",
+      clubs: "Clubs Visited",
+      scarves: "Scarves Collected",
+      goals: "Active Goals",
+    },
+    countriesPage: {
+      title: "Countries Visited",
+      subtitle: "Leaderboard of visited countries ranked by total recorded stadium visits.",
+      empty: "No countries found in recorded stadium visits.",
+    },
+    stadiumsPage: {
+      title: "Stadiums Visited",
+      subtitle: "Leaderboard of visited stadiums and associated clubs, ranked by visit count.",
+      empty: "No stadiums found for the selected filter.",
+    },
+    clubsPage: {
+      title: "Clubs Visited",
+      subtitle: "Leaderboard of clubs aggregated from recorded stadium visits.",
+      empty: "No clubs found for the selected filter.",
+    },
+    scarvesPage: {
+      title: "Scarves Collected",
+      subtitle: "Leaderboard of collected scarves grouped by club from the archive.",
+      empty: "No scarves found for the selected filter.",
+    },
+    goalsPage: {
+      title: "Active Goals",
+      subtitle: "Overview of active and completed groundhopping goals ranked by progress.",
+      empty: "No goals found.",
+      viewGoal: "View goal",
+    },
+  },
 };

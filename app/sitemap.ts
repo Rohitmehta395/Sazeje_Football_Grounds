@@ -16,6 +16,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/scarves/secondhand",
     "/scarves/special-editions",
     "/scarves/matchdays",
+    "/stats/countries",
+    "/stats/stadiums",
+    "/stats/clubs",
+    "/stats/scarves",
+    "/stats/goals",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

@@ -403,6 +403,58 @@ export const nl = {
     originalDutchNotice:
       "Inhoudstekst wordt weergegeven in het originele Nederlands van de auteur.",
   },
+
+  // Statistics & Leaderboards
+  stats: {
+    eyebrow: "STATISTIEKEN & RANGLIJSTEN",
+    backToDashboard: "Terug naar Dashboard",
+    allCountries: "Alle Landen",
+    filterByCountry: "Filter op land",
+    clearFilter: "Filter wissen",
+    showingResults: "{shown} van {total} resultaten",
+    rank: "Pos.",
+    countryCol: "Land",
+    stadiumCol: "Stadion",
+    clubCol: "Club",
+    visitsCol: "Bezoeken",
+    scarvesCol: "Sjaals",
+    goalCol: "Doel",
+    statusCol: "Status",
+    progressCol: "Voortgang",
+    tabs: {
+      countries: "Landen Bezocht",
+      stadiums: "Stadions Bezocht",
+      clubs: "Clubs Bezocht",
+      scarves: "Sjaals Verzameld",
+      goals: "Doelen Actief",
+    },
+    countriesPage: {
+      title: "Landen Bezocht",
+      subtitle: "Ranglijst van bezochte landen op basis van geregistreerde stadionbezoeken.",
+      empty: "Geen landen gevonden in de geregistreerde stadionbezoeken.",
+    },
+    stadiumsPage: {
+      title: "Stadions Bezocht",
+      subtitle: "Ranglijst van bezochte stadions en bijbehorende clubs, gesorteerd op aantal bezoeken.",
+      empty: "Geen stadions gevonden voor de geselecteerde filter.",
+    },
+    clubsPage: {
+      title: "Clubs Bezocht",
+      subtitle: "Ranglijst van clubs op basis van geregistreerde stadionbezoeken.",
+      empty: "Geen clubs gevonden voor de geselecteerde filter.",
+    },
+    scarvesPage: {
+      title: "Sjaals Verzameld",
+      subtitle: "Ranglijst van verzamelde sjaals per club uit het archief.",
+      empty: "Geen sjaals gevonden voor de geselecteerde filter.",
+    },
+    goalsPage: {
+      title: "Doelen Actief",
+      subtitle: "Overzicht van actieve en behaalde groundhopping-doelen gesorteerd op voortgang.",
+      empty: "Geen doelen gevonden.",
+      viewGoal: "Bekijk doel",
+    },
+  },
 };
 
 export type Translations = typeof nl;

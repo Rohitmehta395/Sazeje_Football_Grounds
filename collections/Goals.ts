@@ -17,6 +17,7 @@ export const Goals: CollectionConfig = {
         try {
           const { revalidatePath } = await import('next/cache')
           revalidatePath('/about')
+          revalidatePath('/stats/goals')
           if (doc?.number) {
             revalidatePath(`/about/goals/${doc.number}`)
             revalidatePath(`/about/goals/doel${doc.number}`)
@@ -34,6 +35,7 @@ export const Goals: CollectionConfig = {
         try {
           const { revalidatePath } = await import('next/cache')
           revalidatePath('/about')
+          revalidatePath('/stats/goals')
           if (doc?.number) {
             revalidatePath(`/about/goals/${doc.number}`)
             revalidatePath(`/about/goals/doel${doc.number}`)
