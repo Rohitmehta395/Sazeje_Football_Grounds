@@ -1,15 +1,3 @@
-export interface ContactReasonItem {
-  id?: string;
-  tag: string;
-  tagEn?: string;
-  title: string;
-  titleEn?: string;
-  description: string;
-  descriptionEn?: string;
-  icon?: 'ground' | 'scarf' | 'camera' | 'collab' | 'general';
-  defaultTopic?: 'ground_tip' | 'collaboration' | 'general';
-}
-
 export interface ContactPageContent {
   hero: {
     eyebrow?: string;
@@ -39,14 +27,6 @@ export interface ContactPageContent {
     titleEn?: string;
     subtitle?: string;
     subtitleEn?: string;
-  };
-  reasons: {
-    showReasons?: boolean;
-    sectionTitle?: string;
-    sectionTitleEn?: string;
-    sectionSubtitle?: string;
-    sectionSubtitleEn?: string;
-    items: ContactReasonItem[];
   };
   seo?: {
     metaTitle?: string;

@@ -364,28 +364,6 @@ export async function autoTranslateContactPageHook({
     ]);
   }
 
-  const reasons = data.reasons as Record<string, unknown> | undefined;
-  if (reasons) {
-    await autoTranslateFields(reasons, undefined, [
-      { source: "sectionTitle", target: "sectionTitleEn" },
-      { source: "sectionSubtitle", target: "sectionSubtitleEn" },
-    ]);
-
-    if (Array.isArray(reasons.items)) {
-      await Promise.all(
-        reasons.items.map(async (item: Record<string, unknown>) => {
-          if (item) {
-            await autoTranslateFields(item, undefined, [
-              { source: "tag", target: "tagEn" },
-              { source: "title", target: "titleEn" },
-              { source: "description", target: "descriptionEn" },
-            ]);
-          }
-        })
-      );
-    }
-  }
-
   const seo = data.seo as Record<string, unknown> | undefined;
   if (seo) {
     await autoTranslateFields(seo, undefined, [

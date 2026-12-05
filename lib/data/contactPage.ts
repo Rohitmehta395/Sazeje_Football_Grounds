@@ -1,4 +1,4 @@
-import { ContactPageContent, ContactReasonItem } from "@/types";
+import { ContactPageContent } from "@/types";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
@@ -48,53 +48,6 @@ export const DEFAULT_CONTACT_PAGE_CONTENT: ContactPageContent = {
     subtitle: "Foto's, matchday video's en sfeerverslagen",
     subtitleEn: "Photos, matchday videos, and ground reports",
   },
-  reasons: {
-    showReasons: true,
-    sectionTitle: "Waarom Contact Opnemen?",
-    sectionTitleEn: "Why Connect With Us?",
-    sectionSubtitle:
-      "SaZeJe Groundhopping verbindt supporters, groundhoppers en verzamelaars uit heel Europa.",
-    sectionSubtitleEn:
-      "SaZeJe Groundhopping connects supporters, groundhoppers, and collectors from across Europe.",
-    items: [
-      {
-        tag: "GROUNDHOPPING",
-        tagEn: "GROUNDHOPPING",
-        title: "Stadiontips & Verborgen Parels",
-        titleEn: "Ground Tips & Hidden Gems",
-        description:
-          "Ken je een authentiek amateurstadion, een vergeten traditie of een derby die we moeten bezoeken? Laat het ons weten!",
-        descriptionEn:
-          "Know an authentic non-league ground, a forgotten tradition, or a derby we must experience? Let us know!",
-        icon: "ground",
-        defaultTopic: "ground_tip",
-      },
-      {
-        tag: "SCARF ARCHIVE",
-        tagEn: "SCARF ARCHIVE",
-        title: "Sjaalcollectie & Historie",
-        titleEn: "Scarf Collection & Inquiries",
-        description:
-          "Heb je een vraag over een specifieke sjaal uit onze collectie of wil je meer weten over de herkomst? Vraag het ons gerust.",
-        descriptionEn:
-          "Have a question about a specific scarf in our collection or want to know more about its history? Feel free to ask.",
-        icon: "scarf",
-        defaultTopic: "general",
-      },
-      {
-        tag: "MATCHDAY STORIES",
-        tagEn: "MATCHDAY STORIES",
-        title: "Samenwerkingen & Matchday Verhalen",
-        titleEn: "Collaborations & Match Reports",
-        description:
-          "Interesse in een gezamenlijke reportage, fotoreeks, gastbijdrage of podcast? We gaan graag in gesprek.",
-        descriptionEn:
-          "Interested in a joint match report, photography exchange, guest article, or podcast? We'd love to chat.",
-        icon: "camera",
-        defaultTopic: "collaboration",
-      },
-    ],
-  },
   seo: {
     metaTitle: "Contact & Community | SaZeJe Groundhopping",
     metaTitleEn: "Contact & Community | SaZeJe Groundhopping",
@@ -120,7 +73,6 @@ export async function getContactPageContent(): Promise<ContactPageContent> {
     const heroDoc = (doc.hero as Record<string, unknown>) || {};
     const directInfoDoc = (doc.directInfo as Record<string, unknown>) || {};
     const socialsDoc = (doc.socials as Record<string, unknown>) || {};
-    const reasonsDoc = (doc.reasons as Record<string, unknown>) || {};
     const seoDoc = (doc.seo as Record<string, unknown>) || {};
 
     const heroImage = extractMediaUrl(heroDoc.heroImage) || DEFAULT_CONTACT_PAGE_CONTENT.hero.heroImage;
@@ -165,37 +117,6 @@ export async function getContactPageContent(): Promise<ContactPageContent> {
       subtitleEn: (socialsDoc.subtitleEn as string) || DEFAULT_CONTACT_PAGE_CONTENT.socials.subtitleEn,
     };
 
-    let reasonsItems = DEFAULT_CONTACT_PAGE_CONTENT.reasons.items;
-    if (Array.isArray(reasonsDoc.items) && reasonsDoc.items.length > 0) {
-      reasonsItems = reasonsDoc.items.map((item: Record<string, unknown>) => ({
-        id: (item.id as string) || undefined,
-        tag: (item.tag as string) || "",
-        tagEn: (item.tagEn as string) || undefined,
-        title: (item.title as string) || "",
-        titleEn: (item.titleEn as string) || undefined,
-        description: (item.description as string) || "",
-        descriptionEn: (item.descriptionEn as string) || undefined,
-        icon: (item.icon as ContactReasonItem["icon"]) || "ground",
-        defaultTopic: (item.defaultTopic as ContactReasonItem["defaultTopic"]) || "ground_tip",
-      }));
-    }
-
-    const reasons = {
-      showReasons:
-        typeof reasonsDoc.showReasons === "boolean"
-          ? reasonsDoc.showReasons
-          : (DEFAULT_CONTACT_PAGE_CONTENT.reasons.showReasons ?? true),
-      sectionTitle:
-        (reasonsDoc.sectionTitle as string) || DEFAULT_CONTACT_PAGE_CONTENT.reasons.sectionTitle,
-      sectionTitleEn:
-        (reasonsDoc.sectionTitleEn as string) || DEFAULT_CONTACT_PAGE_CONTENT.reasons.sectionTitleEn,
-      sectionSubtitle:
-        (reasonsDoc.sectionSubtitle as string) || DEFAULT_CONTACT_PAGE_CONTENT.reasons.sectionSubtitle,
-      sectionSubtitleEn:
-        (reasonsDoc.sectionSubtitleEn as string) || DEFAULT_CONTACT_PAGE_CONTENT.reasons.sectionSubtitleEn,
-      items: reasonsItems,
-    };
-
     const seo = {
       metaTitle: (seoDoc.metaTitle as string) || DEFAULT_CONTACT_PAGE_CONTENT.seo?.metaTitle,
       metaTitleEn: (seoDoc.metaTitleEn as string) || DEFAULT_CONTACT_PAGE_CONTENT.seo?.metaTitleEn,
@@ -209,7 +130,6 @@ export async function getContactPageContent(): Promise<ContactPageContent> {
       hero,
       directInfo,
       socials,
-      reasons,
       seo,
     };
   } catch (error) {

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { PageHero } from "@/components/hero/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfoCard } from "@/components/contact/ContactInfoCard";
-import { ContactReasonsGrid } from "@/components/contact/ContactReasonsGrid";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
 import { ContactPageContent, SiteSettings } from "@/types";
 import { ArrowLeft } from "lucide-react";
@@ -88,12 +87,6 @@ export function ContactClientView({
           directInfo={contactContent.directInfo}
           socials={contactContent.socials}
           settings={settings}
-          onSelectTopic={handleSelectTopic}
-        />
-
-        {/* 4. Groundhopper Highlights / Why Connect Cards */}
-        <ContactReasonsGrid
-          reasons={contactContent.reasons}
           onSelectTopic={handleSelectTopic}
         />
       </div>
