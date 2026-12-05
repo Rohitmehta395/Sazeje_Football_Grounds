@@ -57,14 +57,14 @@ export function StatsShell({
       icon: <Shield className="w-4 h-4" />,
     },
     {
-      href: "/stats/scarves",
-      label: t.stats.tabs.scarves,
-      icon: <ScarfIcon className="w-4 h-4" />,
-    },
-    {
       href: "/stats/goals",
       label: t.stats.tabs.goals,
       icon: <Trophy className="w-4 h-4" />,
+    },
+    {
+      href: "/stats/scarves",
+      label: t.stats.tabs.scarves,
+      icon: <ScarfIcon className="w-4 h-4" />,
     },
   ];
 
