@@ -42,6 +42,10 @@ export const Grounds: CollectionConfig = {
           revalidatePath('/stats/countries')
           revalidatePath('/stats/stadiums')
           revalidatePath('/stats/clubs')
+          revalidatePath('/grounds/stats/stadiums')
+          revalidatePath('/grounds/stats/countries')
+          revalidatePath('/grounds/stats/competitions')
+          revalidatePath('/grounds/stats/clubs')
           if (doc?.slug) {
             revalidatePath(`/grounds/${doc.slug}`)
           }
@@ -63,6 +67,10 @@ export const Grounds: CollectionConfig = {
           revalidatePath('/stats/countries')
           revalidatePath('/stats/stadiums')
           revalidatePath('/stats/clubs')
+          revalidatePath('/grounds/stats/stadiums')
+          revalidatePath('/grounds/stats/countries')
+          revalidatePath('/grounds/stats/competitions')
+          revalidatePath('/grounds/stats/clubs')
           if (doc?.slug) {
             revalidatePath(`/grounds/${doc.slug}`)
           }

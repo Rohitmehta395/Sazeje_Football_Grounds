@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { PageHero } from "@/components/hero/PageHero";
 import { GroundsView } from "./GroundsView";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
@@ -90,61 +91,73 @@ export function GroundsClientView({
         {/* Dynamic Live Stats Bar */}
         {showStats && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div className="p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3">
+            <Link
+              href="/grounds/stats/stadiums"
+              className="group p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3 hover:border-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               <div className="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-accent flex-shrink-0">
                 <StadiumIcon className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none">
+                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none group-hover:text-accent transition-colors">
                   {stats.groundsCount}
                 </div>
-                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5">
+                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5 group-hover:text-text transition-colors">
                   {t.grounds.statGrounds}
                 </div>
               </div>
-            </div>
+            </Link>
 
-            <div className="p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3">
+            <Link
+              href="/grounds/stats/countries"
+              className="group p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3 hover:border-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               <div className="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-azg flex-shrink-0">
                 <Flag className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none">
+                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none group-hover:text-accent transition-colors">
                   {stats.countriesCount}
                 </div>
-                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5">
+                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5 group-hover:text-text transition-colors">
                   {t.grounds.statCountries}
                 </div>
               </div>
-            </div>
+            </Link>
 
-            <div className="p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3">
+            <Link
+              href="/grounds/stats/competitions"
+              className="group p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3 hover:border-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               <div className="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-accent flex-shrink-0">
                 <Trophy className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none">
+                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none group-hover:text-accent transition-colors">
                   {stats.competitionsCount}
                 </div>
-                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5">
+                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5 group-hover:text-text transition-colors">
                   {t.grounds.statCompetitions}
                 </div>
               </div>
-            </div>
+            </Link>
 
-            <div className="p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3">
+            <Link
+              href="/grounds/stats/clubs"
+              className="group p-4 rounded-xl bg-surface border border-border/80 shadow-card flex items-center gap-3 hover:border-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               <div className="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-accent flex-shrink-0">
                 <ClubBadgeIcon className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none">
+                <div className="font-bebas text-2xl sm:text-3xl text-text leading-none group-hover:text-accent transition-colors">
                   {stats.clubsCount}
                 </div>
-                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5">
+                <div className="font-mono text-[11px] text-text-muted uppercase tracking-wider mt-0.5 group-hover:text-text transition-colors">
                   {t.grounds.statClubs}
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         )}
 

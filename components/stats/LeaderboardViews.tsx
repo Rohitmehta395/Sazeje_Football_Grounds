@@ -111,7 +111,7 @@ export function CountriesLeaderboardView({ grounds }: { grounds: Ground[] }) {
         </div>
       ) : (
         <div className="bg-surface border border-border rounded-2xl shadow-card overflow-hidden">
-          <div className="grid grid-cols-[48px_1fr_88px] sm:grid-cols-[64px_1fr_120px] items-center px-4 sm:px-6 py-3 bg-surface-2/70 border-b border-border font-mono text-[11px] uppercase tracking-wider text-text-muted">
+          <div className="grid grid-cols-[44px_1fr_auto] sm:grid-cols-[64px_1fr_120px] items-center gap-2 px-4 sm:px-6 py-3 bg-surface-2/70 border-b border-border font-mono text-[11px] uppercase tracking-wider text-text-muted">
             <span>{t.stats.rank}</span>
             <span>{t.stats.countryCol}</span>
             <span className="text-right">{t.stats.visitsCol}</span>
@@ -121,18 +121,18 @@ export function CountriesLeaderboardView({ grounds }: { grounds: Ground[] }) {
             {rows.map((row, idx) => (
               <li
                 key={row.country}
-                className="grid grid-cols-[48px_1fr_88px] sm:grid-cols-[64px_1fr_120px] items-center px-4 sm:px-6 py-3.5 hover:bg-surface-2/40 transition-colors"
+                className="grid grid-cols-[44px_1fr_auto] sm:grid-cols-[64px_1fr_120px] items-center gap-2 px-4 sm:px-6 py-3.5 hover:bg-surface-2/40 transition-colors"
               >
                 <div>
                   <RankBadge rank={idx + 1} />
                 </div>
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <CountryFlag
                     countryName={row.country}
                     customFlagUrl={row.countryFlag}
                     className="w-6 h-4 object-cover rounded-[3px] shadow-xs border border-border/60 shrink-0"
                   />
-                  <span className="font-inter font-semibold text-sm sm:text-base text-text truncate">
+                  <span className="font-inter font-semibold text-sm sm:text-base text-text leading-snug">
                     {getCountryDisplayName(row.country, lang)}
                   </span>
                 </div>

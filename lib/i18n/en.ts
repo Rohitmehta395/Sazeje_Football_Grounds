@@ -410,6 +410,7 @@ export const en: Translations = {
   stats: {
     eyebrow: "STATISTICS & LEADERBOARDS",
     backToDashboard: "Back to Dashboard",
+    backToGrounds: "Back to Grounds",
     allCountries: "All Countries",
     filterByCountry: "Filter by country",
     clearFilter: "Clear filter",
@@ -418,7 +419,9 @@ export const en: Translations = {
     countryCol: "Country",
     stadiumCol: "Stadium",
     clubCol: "Club",
+    competitionCol: "Competition",
     visitsCol: "Visits",
+    stadiumVisitsCol: "Stadium Visits",
     scarvesCol: "Scarves",
     goalCol: "Goal",
     statusCol: "Status",
@@ -426,6 +429,7 @@ export const en: Translations = {
     tabs: {
       countries: "Countries Visited",
       stadiums: "Stadiums Visited",
+      competitions: "Competitions",
       clubs: "Clubs Visited",
       scarves: "Scarves Collected",
       goals: "Active Goals",
@@ -444,6 +448,11 @@ export const en: Translations = {
       title: "Clubs Visited",
       subtitle: "Leaderboard of clubs aggregated from recorded stadium visits.",
       empty: "No clubs found for the selected filter.",
+    },
+    competitionsPage: {
+      title: "Competitions",
+      subtitle: "Leaderboard of competitions ranked by recorded stadium visits.",
+      empty: "No competitions found for the selected filter.",
     },
     scarvesPage: {
       title: "Scarves Collected",

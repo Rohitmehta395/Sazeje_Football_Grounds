@@ -408,6 +408,7 @@ export const nl = {
   stats: {
     eyebrow: "STATISTIEKEN & RANGLIJSTEN",
     backToDashboard: "Terug naar Dashboard",
+    backToGrounds: "Terug naar Grounds",
     allCountries: "Alle Landen",
     filterByCountry: "Filter op land",
     clearFilter: "Filter wissen",
@@ -416,7 +417,9 @@ export const nl = {
     countryCol: "Land",
     stadiumCol: "Stadion",
     clubCol: "Club",
+    competitionCol: "Competitie",
     visitsCol: "Bezoeken",
+    stadiumVisitsCol: "Stadionbezoeken",
     scarvesCol: "Sjaals",
     goalCol: "Doel",
     statusCol: "Status",
@@ -424,6 +427,7 @@ export const nl = {
     tabs: {
       countries: "Landen Bezocht",
       stadiums: "Stadions Bezocht",
+      competitions: "Competities",
       clubs: "Clubs Bezocht",
       scarves: "Sjaals Verzameld",
       goals: "Doelen Actief",
@@ -442,6 +446,11 @@ export const nl = {
       title: "Clubs Bezocht",
       subtitle: "Ranglijst van clubs op basis van geregistreerde stadionbezoeken.",
       empty: "Geen clubs gevonden voor de geselecteerde filter.",
+    },
+    competitionsPage: {
+      title: "Competities",
+      subtitle: "Ranglijst van competities op basis van geregistreerde stadionbezoeken.",
+      empty: "Geen competities gevonden voor de geselecteerde filter.",
     },
     scarvesPage: {
       title: "Sjaals Verzameld",

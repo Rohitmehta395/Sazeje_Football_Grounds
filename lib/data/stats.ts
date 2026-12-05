@@ -28,6 +28,12 @@ export interface ClubLeaderboardEntry {
   visits: number;
 }
 
+export interface CompetitionLeaderboardEntry {
+  key: string;
+  competition: string;
+  visits: number;
+}
+
 export interface ScarfLeaderboardEntry {
   key: string;
   club: string;
@@ -172,6 +178,36 @@ export function buildClubsLeaderboard(
 
   return Array.from(map.values()).sort(
     (a, b) => b.visits - a.visits || a.club.localeCompare(b.club)
+  );
+}
+
+/**
+ * Aggregate ground visits by competition, sorted by visit count descending.
+ */
+export function buildCompetitionsLeaderboard(
+  grounds: Ground[]
+): CompetitionLeaderboardEntry[] {
+  const map = new Map<string, CompetitionLeaderboardEntry>();
+
+  for (const ground of grounds) {
+    const rawComp = ground.competition?.trim();
+    const key = normalizeKey(rawComp);
+    if (!key) continue;
+
+    const existing = map.get(key);
+    if (existing) {
+      existing.visits += 1;
+    } else {
+      map.set(key, {
+        key,
+        competition: rawComp,
+        visits: 1,
+      });
+    }
+  }
+
+  return Array.from(map.values()).sort(
+    (a, b) => b.visits - a.visits || a.competition.localeCompare(b.competition)
   );
 }
 
