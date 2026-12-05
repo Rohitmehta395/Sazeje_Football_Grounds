@@ -2,7 +2,6 @@
 
 /* eslint-disable @next/next/no-img-element */
 import * as React from "react";
-import Link from "next/link";
 import { PageHero } from "@/components/hero/PageHero";
 import { GoalCard } from "@/components/about/GoalCard";
 import { MatchdayGallery } from "@/components/about/MatchdayGallery";
@@ -12,8 +11,6 @@ import {
   Compass,
   Target,
   Clock,
-  ArrowRight,
-  MessageSquare,
 } from "lucide-react";
 
 export interface AboutStats {
@@ -251,42 +248,6 @@ export function AboutClientView({
               </p>
             </div>
           )}
-        </section>
-
-        {/* 5. Community & Collaboration Banner */}
-        <section aria-label="Community CTA" className="bg-surface-2/70 border border-border rounded-3xl p-6 sm:p-10 shadow-card flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-              {lang === "en" ? "COMMUNITY & GROUND TIPS" : "COMMUNITY & STADIONTIPS"}
-            </span>
-            <h2 className="font-bebas text-2xl sm:text-3xl text-text m-0">
-              {lang === "en"
-                ? "Have a stadium tip or match report?"
-                : "Heb je een stadiontip of wedstrijdverhaal?"}
-            </h2>
-            <p className="font-inter text-xs sm:text-sm text-text-muted m-0 leading-relaxed">
-              {lang === "en"
-                ? "We are always eager to discover rare European grounds or hear from fellow passionate groundhoppers."
-                : "We staan altijd open voor unieke Europese stadionaanbevelingen of verhalen van medegroundhoppers."}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-inter text-xs font-semibold hover:bg-accent/90 transition-colors shadow-md"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>{lang === "en" ? "Get in Touch" : "Neem Contact Op"}</span>
-            </Link>
-            <Link
-              href="/scarves"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface border border-border text-text font-inter text-xs font-semibold hover:bg-surface-2 transition-colors"
-            >
-              <span>{lang === "en" ? "View Scarves" : "Bekijk Sjaals"}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
         </section>
       </div>
     </div>
