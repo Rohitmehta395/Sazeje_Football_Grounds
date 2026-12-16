@@ -8,8 +8,16 @@ import {
   GroundsFilterValues,
 } from "@/components/grounds/GroundsFilterBar";
 import { GroundCard } from "@/components/grounds/GroundCard";
+import { Pagination } from "@/components/ui/Pagination";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
 import { getCountryDisplayName } from "@/lib/data/countries";
+
+const GROUNDS_PER_PAGE = 12;
+
+function parsePageParam(value: string | null): number {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= 1 ? parsed : 1;
+}
 
 export interface GroundsViewProps {
   allGrounds: Ground[];
@@ -19,6 +27,8 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { t } = useTranslation();
+
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
 
   // Local state for 100% instant client-side filtering without server navigation roundtrips
   const [currentFilters, setCurrentFilters] = React.useState<GroundsFilterValues>(() => {
@@ -30,6 +40,10 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
       sort: searchParams.get("sort") || "date-desc",
     };
   });
+
+  const [currentPage, setCurrentPage] = React.useState<number>(() =>
+    parsePageParam(searchParams.get("page"))
+  );
 
   // Unique options derived from all grounds data
   const countries = React.useMemo(
@@ -49,10 +63,41 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
   // This updates the URL bar for sharing/bookmarks WITHOUT triggering Next.js server component re-fetches
   const urlSyncTimerRef = React.useRef<NodeJS.Timeout | null>(null);
 
+  const syncUrlParams = React.useCallback(
+    (values: GroundsFilterValues, page: number) => {
+      const params = new URLSearchParams();
+
+      if (values.search && values.search.trim()) {
+        params.set("search", values.search.trim());
+      }
+      if (values.country && values.country !== "Alle landen") {
+        params.set("country", values.country);
+      }
+      if (values.competition && values.competition !== "Alle competities") {
+        params.set("competition", values.competition);
+      }
+      if (values.club && values.club !== "Alle clubs") {
+        params.set("club", values.club);
+      }
+      if (values.sort && values.sort !== "date-desc") {
+        params.set("sort", values.sort);
+      }
+      if (page > 1) {
+        params.set("page", String(page));
+      }
+
+      const queryStr = params.toString();
+      const newUrl = queryStr ? `${pathname}?${queryStr}` : pathname;
+      window.history.replaceState(null, "", newUrl);
+    },
+    [pathname]
+  );
+
   const handleFilterChange = React.useCallback(
     (newValues: GroundsFilterValues) => {
-      // 1. Instantly update React state in memory (0ms delay)
+      // 1. Instantly update React state in memory (0ms delay) and reset to page 1
       setCurrentFilters(newValues);
+      setCurrentPage(1);
 
       // 2. Debounce URL sync to keep browser address bar current without blocking typing
       if (urlSyncTimerRef.current) {
@@ -60,30 +105,10 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
       }
 
       urlSyncTimerRef.current = setTimeout(() => {
-        const params = new URLSearchParams();
-
-        if (newValues.search && newValues.search.trim()) {
-          params.set("search", newValues.search.trim());
-        }
-        if (newValues.country && newValues.country !== "Alle landen") {
-          params.set("country", newValues.country);
-        }
-        if (newValues.competition && newValues.competition !== "Alle competities") {
-          params.set("competition", newValues.competition);
-        }
-        if (newValues.club && newValues.club !== "Alle clubs") {
-          params.set("club", newValues.club);
-        }
-        if (newValues.sort && newValues.sort !== "date-desc") {
-          params.set("sort", newValues.sort);
-        }
-
-        const queryStr = params.toString();
-        const newUrl = queryStr ? `${pathname}?${queryStr}` : pathname;
-        window.history.replaceState(null, "", newUrl);
+        syncUrlParams(newValues, 1);
       }, 200);
     },
-    [pathname]
+    [syncUrlParams]
   );
 
   // Synchronize on browser back/forward buttons
@@ -97,6 +122,7 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
         club: params.get("club") || "Alle clubs",
         sort: params.get("sort") || "date-desc",
       });
+      setCurrentPage(parsePageParam(params.get("page")));
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -172,8 +198,26 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
     return result;
   }, [allGrounds, currentFilters]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredGrounds.length / GROUNDS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedGrounds = React.useMemo(() => {
+    const startIndex = (safePage - 1) * GROUNDS_PER_PAGE;
+    return filteredGrounds.slice(startIndex, startIndex + GROUNDS_PER_PAGE);
+  }, [filteredGrounds, safePage]);
+
+  const handlePageChange = React.useCallback(
+    (newPage: number) => {
+      const clampedPage = Math.max(1, Math.min(newPage, totalPages));
+      setCurrentPage(clampedPage);
+      syncUrlParams(currentFilters, clampedPage);
+      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+    [totalPages, syncUrlParams, currentFilters]
+  );
+
   return (
-    <div>
+    <div ref={containerRef} className="scroll-mt-24">
       <GroundsFilterBar
         values={currentFilters}
         onChange={handleFilterChange}
@@ -183,12 +227,20 @@ export function GroundsView({ allGrounds }: GroundsViewProps) {
         totalResults={filteredGrounds.length}
       />
 
-      {filteredGrounds.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[26px]">
-          {filteredGrounds.map((ground) => (
-            <GroundCard key={ground.id} ground={ground} />
-          ))}
-        </div>
+      {paginatedGrounds.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[26px]">
+            {paginatedGrounds.map((ground) => (
+              <GroundCard key={ground.id} ground={ground} />
+            ))}
+          </div>
+
+          <Pagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        </>
       ) : (
         <div className="p-12 text-center border border-border rounded-xl bg-surface text-text-muted font-mono text-sm shadow-card">
           {t.grounds.empty}
