@@ -1,3 +1,5 @@
+import type { Ground } from "./ground";
+
 export interface Goal {
   id: string;
   number: number;
@@ -12,5 +14,6 @@ export interface Goal {
   detailsEn?: string;
   nextDestination?: string;
   nextDestinationEn?: string;
+  grounds?: Ground[];
 }
 

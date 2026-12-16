@@ -1,8 +1,21 @@
-import { Goal } from "@/types";
+import { Goal, Ground } from "@/types";
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { mapPayloadGround } from "./grounds";
 
 function mapPayloadGoal(doc: Record<string, unknown>): Goal {
+  const rawGrounds = Array.isArray(doc.grounds) ? doc.grounds : [];
+  const grounds: Ground[] = [];
+  for (const item of rawGrounds) {
+    if (typeof item === "object" && item !== null && "name" in item) {
+      const record = item as Record<string, unknown>;
+      // Only include published grounds on the public goal page
+      if (record.published !== false) {
+        grounds.push(mapPayloadGround(record));
+      }
+    }
+  }
+
   return {
     id: String(doc.number ?? doc.id),
     number: Number(doc.number) || 0,
@@ -17,6 +30,7 @@ function mapPayloadGoal(doc: Record<string, unknown>): Goal {
     detailsEn: doc.detailsEn ? String(doc.detailsEn) : undefined,
     nextDestination: doc.nextDestination ? String(doc.nextDestination) : undefined,
     nextDestinationEn: doc.nextDestinationEn ? String(doc.nextDestinationEn) : undefined,
+    grounds: grounds.length > 0 ? grounds : undefined,
   };
 }
 
@@ -65,7 +79,7 @@ export async function getGoalById(idOrNumber: string): Promise<Goal | undefined>
             ],
           }
         : undefined,
-      depth: 0,
+      depth: 2,
       limit: 1,
     });
 

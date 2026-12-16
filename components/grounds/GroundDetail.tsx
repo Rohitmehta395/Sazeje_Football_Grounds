@@ -10,6 +10,7 @@ import { GroundCard } from "./GroundCard";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
 import { getCountryDisplayName } from "@/lib/data/countries";
 import { formatDate } from "@/lib/utils/formatDate";
+import { parseMatchFixture } from "@/lib/utils/parseMatchFixture";
 import {
   Calendar,
   MapPin,
@@ -111,24 +112,10 @@ export function GroundDetail({
   };
 
   // Helper to parse match info into fixture & score if available
-  const parsedMatch = React.useMemo(() => {
-    if (!displayMatchInfo && !ground.awayClub) return null;
-    const parts = (displayMatchInfo || "").split(",");
-    const fixture = parts[0]?.trim() || displayMatchInfo || "";
-    const score = parts[1]?.trim() || "";
-
-    // Split teams by "—", "–", or "-"
-    const teams = fixture.split(/[—–-]/).map((t) => t.trim());
-    const homeTeam = teams[0] || ground.club || fixture;
-    const awayTeam = teams[1] || ground.awayClub || "";
-
-    return {
-      homeTeam,
-      awayTeam,
-      score,
-      fullText: displayMatchInfo,
-    };
-  }, [displayMatchInfo, ground.club, ground.awayClub]);
+  const parsedMatch = React.useMemo(
+    () => parseMatchFixture(displayMatchInfo, ground.club, ground.awayClub),
+    [displayMatchInfo, ground.club, ground.awayClub]
+  );
 
   const homeTeamLogoUrl = ground.homeTeamLogo || ground.clubLogo;
   const awayTeamLogoUrl = ground.awayTeamLogo || ground.awayClubLogo;

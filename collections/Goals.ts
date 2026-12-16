@@ -249,5 +249,15 @@ export const Goals: CollectionConfig = {
         },
       ],
     },
+    {
+      name: 'grounds',
+      type: 'relationship',
+      relationTo: 'grounds',
+      hasMany: true,
+      required: false,
+      admin: {
+        description: 'Select the visited grounds/matches that count toward this goal (order is preserved on the goal page)',
+      },
+    },
   ],
 }

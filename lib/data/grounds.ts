@@ -2,7 +2,7 @@ import { Ground, GroundImageItem } from "@/types";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
-function mapPayloadGround(doc: Record<string, unknown>): Ground {
+export function mapPayloadGround(doc: Record<string, unknown>): Ground {
   const photo = doc.photo as Record<string, unknown> | string | undefined;
   const photoUrl =
     typeof photo === "object" && photo && "url" in photo && typeof photo.url === "string"

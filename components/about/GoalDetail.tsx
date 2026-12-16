@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import * as React from "react";
@@ -5,6 +6,9 @@ import Link from "next/link";
 import { Goal } from "@/types";
 import { CheckCircle2, Clock, Target, Compass, ArrowLeft, ArrowRight, MapPin, Sparkles } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
+import { CountryFlag } from "@/components/ui/CountryFlag";
+import { ClubBadgeIcon, FootballIcon } from "@/components/ui/Icons";
+import { parseMatchFixture } from "@/lib/utils/parseMatchFixture";
 
 export interface GoalDetailProps {
   goal: Goal;
@@ -205,6 +209,93 @@ export function GoalDetail({ goal, prevGoal, nextGoal, totalGoals }: GoalDetailP
           <p className="font-inter text-[15px] text-text-muted leading-relaxed m-0 whitespace-pre-line">
             {details}
           </p>
+        </div>
+      )}
+
+      {/* Linked Matches / Grounds Section */}
+      {goal.grounds && goal.grounds.length > 0 && (
+        <div className="bg-surface border border-border rounded-2xl p-5 sm:p-7 shadow-card space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-azg">
+              <FootballIcon className="w-4 h-4 shrink-0" />
+              <h2 className="font-bebas text-xl sm:text-2xl text-text m-0 tracking-wide">
+                {lang === "en" ? "Matches & Visited Grounds" : "Wedstrijden & Bezochte Stadions"}
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-text-muted px-2.5 py-0.5 rounded-full bg-surface-2 border border-border">
+              {goal.grounds.length}
+            </span>
+          </div>
+
+          <div className="divide-y divide-border/70 border border-border/80 rounded-xl overflow-hidden bg-surface-2/40">
+            {goal.grounds.map((ground) => {
+              const displayMatchInfo =
+                lang === "en" && ground.matchInfoEn ? ground.matchInfoEn : ground.matchInfo;
+              const parsedMatch = parseMatchFixture(displayMatchInfo, ground.club, ground.awayClub);
+              const homeName = parsedMatch?.homeTeam || ground.club || ground.name;
+              const awayName = parsedMatch?.awayTeam || ground.awayClub || "";
+              const score = parsedMatch?.score || "";
+              const homeLogo = ground.homeTeamLogo || ground.clubLogo;
+              const awayLogo = ground.awayTeamLogo || ground.awayClubLogo;
+
+              return (
+                <Link
+                  key={ground.id}
+                  href={`/grounds/${ground.id}`}
+                  className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4 hover:bg-surface transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 flex-wrap sm:flex-nowrap">
+                    <CountryFlag
+                      countryName={ground.country}
+                      customFlagUrl={ground.countryFlag}
+                      className="w-5 h-3.5 object-cover rounded-[2px] shadow-xs border border-border shrink-0"
+                    />
+
+                    {/* Home Club */}
+                    <div className="flex items-center gap-2 min-w-0">
+                      {homeLogo ? (
+                        <img
+                          src={homeLogo}
+                          alt={homeName}
+                          className="w-6 h-6 object-contain shrink-0"
+                        />
+                      ) : (
+                        <ClubBadgeIcon className="w-5 h-5 text-text-muted shrink-0" />
+                      )}
+                      <span className="font-inter text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
+                        {homeName}
+                      </span>
+                    </div>
+
+                    {/* Score / VS */}
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surface border border-border text-text shrink-0">
+                      {score || (awayName ? "vs" : ground.name)}
+                    </span>
+
+                    {/* Away Club (if available) */}
+                    {awayName && (
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-inter text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
+                          {awayName}
+                        </span>
+                        {awayLogo ? (
+                          <img
+                            src={awayLogo}
+                            alt={awayName}
+                            className="w-6 h-6 object-contain shrink-0"
+                          />
+                        ) : (
+                          <ClubBadgeIcon className="w-5 h-5 text-text-muted shrink-0" />
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+              );
+            })}
+          </div>
         </div>
       )}
 
