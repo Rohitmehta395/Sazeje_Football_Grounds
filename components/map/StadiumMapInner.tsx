@@ -77,7 +77,7 @@ export function StadiumMapInner({
       <MapContainer
         center={defaultCenter}
         zoom={6}
-        scrollWheelZoom={false}
+        scrollWheelZoom={true}
         className="w-full h-full"
       >
         <TileLayer
