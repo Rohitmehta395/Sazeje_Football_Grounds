@@ -14,7 +14,6 @@ import { parseMatchFixture } from "@/lib/utils/parseMatchFixture";
 import {
   Calendar,
   MapPin,
-  Trophy,
   Flag,
   ArrowLeft,
   Camera,
@@ -179,36 +178,6 @@ export function GroundDetail({
 
           {/* Subtle vignette gradient for corners */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 pointer-events-none" />
-
-          {/* Top-Left Floating Badge: Competition */}
-          <div className="absolute top-3.5 sm:top-5 left-4 sm:left-6 z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[11px] uppercase tracking-wider font-medium shadow-sm">
-              <Trophy className="w-3.5 h-3.5 text-accent" />
-              <span>{ground.competition}</span>
-            </span>
-          </div>
-
-          {/* Top-Right Floating Button: Photo Gallery */}
-          {allImages.length > 0 && (
-            <button
-              type="button"
-              onClick={() => handleOpenLightbox(0)}
-              className="absolute top-3.5 sm:top-5 right-4 sm:right-6 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
-            >
-              <Camera className="w-3.5 h-3.5 text-azg" />
-              <span>
-                {allImages.length} {isEn ? "Photos" : "Foto's"}
-              </span>
-            </button>
-          )}
-
-          {/* Bottom-Left Pill inside Photo */}
-          <div className="absolute bottom-3.5 sm:bottom-4 left-4 sm:left-6 z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white/95 font-mono text-[11px] uppercase tracking-wider">
-              <StadiumIcon className="w-3.5 h-3.5 text-azg" />
-              <span>EST. VISIT {ground.visitDate?.slice(0, 4)}</span>
-            </div>
-          </div>
         </div>
 
         {/* Bottom: Dedicated Info Bar (matching reference design with our theme) */}

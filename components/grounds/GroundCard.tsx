@@ -47,11 +47,6 @@ export function GroundCard({
           />
           <span>{countryName}</span>
         </Badge>
-        {displayMatchInfo && (
-          <div className="absolute bottom-[10px] left-[12px] right-[12px] font-mono text-[11px] text-white/95 truncate bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded border border-white/10">
-            ⚽ {displayMatchInfo}
-          </div>
-        )}
       </div>
 
       {/* Ticket-stub Cut Detail */}
@@ -72,6 +67,15 @@ export function GroundCard({
           <h3 className="font-bebas text-[23px] text-text m-0 mt-1 leading-tight group-hover:text-accent transition-colors">
             {ground.name}
           </h3>
+
+          {displayMatchInfo && (
+            <div
+              title={displayMatchInfo}
+              className="mt-2 font-mono text-[11px] text-text-muted truncate bg-surface-2 px-2.5 py-1 rounded border border-border/80"
+            >
+              ⚽ {displayMatchInfo}
+            </div>
+          )}
         </div>
 
         <div>
