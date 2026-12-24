@@ -36,7 +36,6 @@ export function HomeHero({
   slides: initialSlides,
   interval = 4,
   enableAutoplay = true,
-  topbarLabel = "SAZEJE GROUNDHOPPING ARCHIVE • 2024–2026",
   groundsCount = 10,
   countriesCount = 7,
   scarvesCount = 6,
@@ -228,14 +227,6 @@ export function HomeHero({
 
       {/* Main Content Area */}
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 pt-16 pb-6 w-full flex-1 flex flex-col justify-center">
-        {/* Archive Badge Pill */}
-        <div className="flex items-center gap-3 mb-5 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white/90 text-xs font-mono tracking-wider uppercase shadow-sm">
-            <Trophy className="w-3.5 h-3.5 text-accent" />
-            <span>{topbarLabel}</span>
-          </div>
-        </div>
-
         {/* Hero Title & Subtitle */}
         <div className="max-w-[820px]">
           <div className="font-mono text-xs sm:text-[13px] tracking-[0.16em] uppercase text-[#63A4E8] font-bold mb-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
@@ -308,24 +299,22 @@ export function HomeHero({
       </div>
 
       {/* Floating Glassmorphic Stats Dock */}
-      <div className="relative z-20 max-w-[1200px] mx-auto px-6 w-full pb-6">
-        <div className="bg-surface/85 dark:bg-surface/90 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl p-4 sm:p-5 text-text grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-border/60">
-          {stats.map((stat, idx) => (
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 w-full pb-6">
+        <div className="bg-surface/85 dark:bg-surface/90 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl p-4 sm:p-5 text-text grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 sm:divide-x divide-border/60">
+          {stats.map((stat) => (
             <Link
               key={stat.href}
               href={stat.href}
-              className={`group flex items-center gap-3.5 pt-3 sm:pt-0 ${
-                idx === 0 ? "pt-0" : ""
-              } sm:px-4 first:pl-0 last:pr-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors`}
+              className="group flex items-start sm:items-center gap-2.5 sm:gap-3.5 sm:px-4 first:pl-0 last:pr-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
             >
-              <div className="w-11 h-11 rounded-xl bg-surface-2 border border-border/70 flex items-center justify-center shrink-0 shadow-inner group-hover:border-accent/50 transition-colors">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-surface-2 border border-border/70 flex items-center justify-center shrink-0 shadow-inner group-hover:border-accent/50 transition-colors">
                 {stat.icon}
               </div>
               <div className="min-w-0">
                 <div className="font-bebas text-3xl sm:text-4xl text-text leading-none group-hover:text-accent transition-colors">
                   {stat.value}
                 </div>
-                <div className="font-mono text-[11px] uppercase tracking-wider text-text-muted mt-0.5 truncate group-hover:text-text transition-colors">
+                <div className="font-mono text-[10px] sm:text-[11px] leading-tight uppercase tracking-normal sm:tracking-wider text-text-muted mt-0.5 break-words group-hover:text-text transition-colors">
                   {stat.label}
                 </div>
               </div>

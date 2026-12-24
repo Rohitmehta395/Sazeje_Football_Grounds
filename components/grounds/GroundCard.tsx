@@ -69,10 +69,7 @@ export function GroundCard({
           </h3>
 
           {displayMatchInfo && (
-            <div
-              title={displayMatchInfo}
-              className="mt-2 font-mono text-[11px] text-text-muted truncate bg-surface-2 px-2.5 py-1 rounded border border-border/80"
-            >
+            <div className="mt-2 font-mono text-[11px] leading-snug text-text-muted break-words bg-surface-2 px-2.5 py-1.5 rounded border border-border/80">
               ⚽ {displayMatchInfo}
             </div>
           )}
