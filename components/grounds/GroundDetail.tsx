@@ -228,7 +228,15 @@ export function GroundDetail({
               {/* Card Header: Competition / Matchday label + Visit Date */}
               <div className="flex items-center justify-between gap-4 mb-3.5 sm:mb-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-azg font-bold">
-                  <FootballIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-azg shrink-0" />
+                  {ground.competitionLogo ? (
+                    <img
+                      src={ground.competitionLogo}
+                      alt={ground.competition || "League logo"}
+                      className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0"
+                    />
+                  ) : (
+                    <FootballIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-azg shrink-0" />
+                  )}
                   <span>
                     {ground.competition
                       ? ground.competition.toUpperCase()

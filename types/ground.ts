@@ -16,6 +16,7 @@ export interface Ground {
   country: string;
   countryFlag?: string;
   competition: string;
+  competitionLogo?: string;
   lat: number;
   lng: number;
   description: string;

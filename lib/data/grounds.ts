@@ -106,6 +106,14 @@ export function mapPayloadGround(doc: Record<string, unknown>): Ground {
       ? flag
       : undefined;
 
+  const compLogo = doc.competitionLogo as Record<string, unknown> | string | undefined;
+  const competitionLogoUrl =
+    typeof compLogo === "object" && compLogo && "url" in compLogo && typeof compLogo.url === "string"
+      ? compLogo.url
+      : typeof compLogo === "string"
+      ? compLogo
+      : undefined;
+
   return {
     id: String(doc.slug || doc.id),
     name: String(doc.name || ""),
@@ -118,6 +126,7 @@ export function mapPayloadGround(doc: Record<string, unknown>): Ground {
     country: String(doc.country || ""),
     countryFlag: countryFlagUrl,
     competition: String(doc.competition || ""),
+    competitionLogo: competitionLogoUrl,
     lat: Number(doc.lat) || 0,
     lng: Number(doc.lng) || 0,
     description: String(doc.description || ""),
@@ -142,6 +151,24 @@ export function mapPayloadGround(doc: Record<string, unknown>): Ground {
   };
 }
 
+function applyCompetitionLogoFallbacks(grounds: Ground[]): Ground[] {
+  const logoByCompetition = new Map<string, string>();
+  for (const g of grounds) {
+    const key = g.competition?.trim().toLowerCase();
+    if (key && g.competitionLogo && !logoByCompetition.has(key)) {
+      logoByCompetition.set(key, g.competitionLogo);
+    }
+  }
+  if (logoByCompetition.size === 0) return grounds;
+
+  return grounds.map((g) => {
+    if (g.competitionLogo) return g;
+    const key = g.competition?.trim().toLowerCase();
+    const fallbackLogo = key ? logoByCompetition.get(key) : undefined;
+    return fallbackLogo ? { ...g, competitionLogo: fallbackLogo } : g;
+  });
+}
+
 export async function getGrounds(): Promise<Ground[]> {
   try {
     const payload = await getPayload({ config });
@@ -156,7 +183,7 @@ export async function getGrounds(): Promise<Ground[]> {
       limit: 1000,
       sort: "-dateAdded",
     });
-    return docs.map(mapPayloadGround);
+    return applyCompetitionLogoFallbacks(docs.map(mapPayloadGround));
   } catch (error) {
     console.error("Error fetching grounds from Payload:", error);
     return [];
@@ -202,6 +229,47 @@ export async function getGroundById(idOrSlug: string): Promise<Ground | undefine
     if (!docs[0]) return undefined;
 
     const mapped = mapPayloadGround(docs[0]);
+
+    // Fallback: If competition logo is not set on this ground, reuse a logo uploaded on another ground with the same competition name
+    if (!mapped.competitionLogo && mapped.competition?.trim()) {
+      try {
+        const compKey = mapped.competition.trim().toLowerCase();
+        const compLookup = await payload.find({
+          collection: "grounds",
+          where: {
+            and: [
+              {
+                competition: {
+                  like: mapped.competition.trim(),
+                },
+              },
+              {
+                competitionLogo: {
+                  exists: true,
+                },
+              },
+            ],
+          },
+          depth: 1,
+          limit: 5,
+        });
+
+        for (const matchDoc of compLookup.docs) {
+          const docComp = String(matchDoc.competition || "").trim().toLowerCase();
+          if (docComp !== compKey) continue;
+          const logo = matchDoc.competitionLogo as Record<string, unknown> | string | undefined;
+          if (typeof logo === "object" && logo && "url" in logo && typeof logo.url === "string") {
+            mapped.competitionLogo = logo.url;
+            break;
+          } else if (typeof logo === "string") {
+            mapped.competitionLogo = logo;
+            break;
+          }
+        }
+      } catch {
+        // Graceful fallback if competition logo lookup fails
+      }
+    }
 
     // Fallback: If away team logo is not set, attempt to find a matching Club in the CMS by away team name
     if (!mapped.awayTeamLogo && !mapped.awayClubLogo) {
@@ -257,7 +325,7 @@ export async function getLatestGrounds(limit = 10): Promise<Ground[]> {
       limit,
       sort: "-dateAdded",
     });
-    return docs.map(mapPayloadGround);
+    return applyCompetitionLogoFallbacks(docs.map(mapPayloadGround));
   } catch (error) {
     console.error("Error fetching latest grounds from Payload:", error);
     return [];

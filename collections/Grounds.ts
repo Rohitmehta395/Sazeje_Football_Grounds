@@ -167,12 +167,28 @@ export const Grounds: CollectionConfig = {
       ],
     },
     {
-      name: 'competition',
-      type: 'text',
-      required: true,
-      admin: {
-        description: 'Competition/League name (e.g. Eredivisie, La Liga, Champions League)',
-      },
+      type: 'row',
+      fields: [
+        {
+          name: 'competition',
+          type: 'text',
+          required: true,
+          admin: {
+            width: '50%',
+            description: 'Competition/League name (e.g. Eredivisie, La Liga, Champions League)',
+          },
+        },
+        {
+          name: 'competitionLogo',
+          type: 'upload',
+          relationTo: 'media',
+          required: false,
+          admin: {
+            width: '50%',
+            description: 'League/competition logo image (optional - replaces default icon when uploaded)',
+          },
+        },
+      ],
     },
     {
       type: 'row',

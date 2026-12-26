@@ -83,13 +83,20 @@ export function GroundTicketStub({ ground }: GroundTicketStubProps) {
           </div>
 
           {/* Competitie */}
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-text-muted">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-text-muted shrink-0">
               <Trophy className="w-3.5 h-3.5 text-accent" />
               <span>{t.grounds.competition}</span>
             </span>
-            <span className="font-semibold text-text truncate max-w-[170px] text-right">
-              {ground.competition}
+            <span className="inline-flex items-center gap-1.5 font-semibold text-text truncate max-w-[170px] text-right">
+              {ground.competitionLogo && (
+                <img
+                  src={ground.competitionLogo}
+                  alt={ground.competition || "League logo"}
+                  className="w-4 h-4 object-contain shrink-0"
+                />
+              )}
+              <span className="truncate">{ground.competition}</span>
             </span>
           </div>
 
