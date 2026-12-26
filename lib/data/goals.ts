@@ -79,7 +79,7 @@ export async function getGoalById(idOrNumber: string): Promise<Goal | undefined>
             ],
           }
         : undefined,
-      depth: 2,
+      depth: 3,
       limit: 1,
     });
 

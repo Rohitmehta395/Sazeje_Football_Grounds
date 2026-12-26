@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Goal } from "@/types";
 import { CheckCircle2, Clock, Target, Compass, ArrowLeft, ArrowRight, MapPin, Sparkles } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageContext";
-import { CountryFlag } from "@/components/ui/CountryFlag";
 import { ClubBadgeIcon, FootballIcon } from "@/components/ui/Icons";
 import { parseMatchFixture } from "@/lib/utils/parseMatchFixture";
 
@@ -242,56 +241,56 @@ export function GoalDetail({ goal, prevGoal, nextGoal, totalGoals }: GoalDetailP
                 <Link
                   key={ground.id}
                   href={`/grounds/${ground.id}`}
-                  className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4 hover:bg-surface transition-colors group"
+                  className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 py-2.5 sm:px-4 sm:py-3 hover:bg-surface transition-colors group"
                 >
-                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 flex-wrap sm:flex-nowrap">
-                    <CountryFlag
-                      countryName={ground.country}
-                      customFlagUrl={ground.countryFlag}
-                      className="w-5 h-3.5 object-cover rounded-[2px] shadow-xs border border-border shrink-0"
-                    />
-
-                    {/* Home Club */}
-                    <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1 flex-nowrap">
+                    {/* Home Club: Logo then Name */}
+                    <div className="flex items-center gap-1 sm:gap-2 min-w-0">
                       {homeLogo ? (
                         <img
                           src={homeLogo}
                           alt={homeName}
-                          className="w-6 h-6 object-contain shrink-0"
+                          className="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0"
                         />
                       ) : (
-                        <ClubBadgeIcon className="w-5 h-5 text-text-muted shrink-0" />
+                        <ClubBadgeIcon className="w-4 h-4 sm:w-5 sm:h-5 text-text-muted shrink-0" />
                       )}
-                      <span className="font-inter text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
+                      <span className="font-inter text-xs sm:text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
                         {homeName}
                       </span>
                     </div>
 
-                    {/* Score / VS */}
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surface border border-border text-text shrink-0">
-                      {score || (awayName ? "vs" : ground.name)}
-                    </span>
-
-                    {/* Away Club (if available) */}
+                    {/* Dash + Away Club: Logo then Name */}
                     {awayName && (
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-inter text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
-                          {awayName}
+                      <>
+                        <span className="font-inter text-xs sm:text-sm text-text-muted shrink-0">
+                          -
                         </span>
-                        {awayLogo ? (
-                          <img
-                            src={awayLogo}
-                            alt={awayName}
-                            className="w-6 h-6 object-contain shrink-0"
-                          />
-                        ) : (
-                          <ClubBadgeIcon className="w-5 h-5 text-text-muted shrink-0" />
-                        )}
-                      </div>
+                        <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+                          {awayLogo ? (
+                            <img
+                              src={awayLogo}
+                              alt={awayName}
+                              className="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0"
+                            />
+                          ) : (
+                            <ClubBadgeIcon className="w-4 h-4 sm:w-5 sm:h-5 text-text-muted shrink-0" />
+                          )}
+                          <span className="font-inter text-xs sm:text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
+                            {awayName}
+                          </span>
+                        </div>
+                      </>
                     )}
                   </div>
 
-                  <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0" />
+                  {/* Right Side: Score + Desktop Arrow */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-mono text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded bg-surface border border-border text-text whitespace-nowrap">
+                      {score || (awayName ? "vs" : ground.name)}
+                    </span>
+                    <ArrowRight className="hidden sm:block w-4 h-4 text-text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
                 </Link>
               );
             })}
