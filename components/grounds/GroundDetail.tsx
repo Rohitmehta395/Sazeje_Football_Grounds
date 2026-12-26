@@ -317,7 +317,7 @@ export function GroundDetail({
 
                 {/* Score Badge (if score available) */}
                 {parsedMatch.score && (
-                  <div className="font-bebas text-2xl sm:text-4xl text-azg bg-accent-soft px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl border border-accent/20 tracking-wider shrink-0 self-center shadow-2xs whitespace-nowrap">
+                  <div className="font-bebas text-2xl sm:text-4xl text-azg bg-accent-soft px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl border border-accent/20 tracking-wider shrink-0 self-start sm:self-center shadow-2xs whitespace-nowrap">
                     {parsedMatch.score}
                   </div>
                 )}
